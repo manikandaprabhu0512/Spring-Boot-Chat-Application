@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package com.manikanda.message_service;
+
+option java_multiple_files = true;
+option java_package = "com.manikanda.message_service";
+option java_outer_classname = "Message";
+
+message MessageSendRequest {
+  int32 chat_room_id = 1;
+  string message_content = 2;
+}
+
+message MessageSendResponse {
+  bool success = 1;
+}
+
+service MessageService {
+  rpc sendMessage (MessageSendRequest) returns (MessageSendResponse);
+}

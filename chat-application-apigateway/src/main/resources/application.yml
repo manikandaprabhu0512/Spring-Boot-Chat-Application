@@ -1,0 +1,33 @@
+spring:
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: auth-service
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/api/v1/auth/login, /api/v1/auth/register
+
+            - id: user-profile-service
+              uri: lb://USER-PROFILE
+              predicates:
+                - Path=/api/v1/user-profile/**
+              filters:
+                - AuthFilter
+
+            - id: chat-room-service
+              uri: lb://CHAT-ROOM-SERVICE
+              predicates:
+                - Path=/api/v1/chat-room/**, /api/v1/member/**, /api/v1/location/**
+              filters:
+                - AuthFilter
+
+            - id: message-service
+              uri: lb://MESSAGE-SERVICE
+              predicates:
+                - Path=/api/v1/message/**
+              filters:
+                - AuthFilter
